@@ -1,5 +1,5 @@
 [build-system]
-requires = ["scikit-build-core>=1.1.0"]
+requires = ["scikit-build-core @ git+https://github.com/scikit-build/scikit-build-core@main"]
 build-backend = "scikit_build_core.build"
 
 [project]
@@ -43,7 +43,7 @@ pyspark = ["pyspark>=4.0", "scikit-learn", "cloudpickle"]
 
 [tool.scikit-build]
 build-dir = "build/{wheel_tag}"
-minimum-version = "build-system.requires"
+minimum-version = "1.1"
 ninja.make-fallback = true
 wheel.py-api = "py3"
 wheel.packages = ["xgboost"]
@@ -134,6 +134,9 @@ plugin-api = "x86_64_variant_provider"
 
 [variant.variants.x86_64_v3]
 x86_64.level = ["v3"]
+
+[variant.variants.x86_64_v4]
+x86_64.level = ["v4"]
 
 # label for the baseline build with no properties.
 [variant.variants.null]
